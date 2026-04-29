@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Explore Q Tv Media Telugu by category. Dive deep into Politics, Exclusive Interviews, Public Opinions, and Regional breaking news.">
+    <meta name="theme-color" content="#c40000">
+    
+    <title>Browse Categories | Q Tv Media Telugu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .directory-header { text-align: center; padding: 4rem 5% 2rem; position: relative; }
+        .directory-header::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 150px; height: 150px; background: var(--primary-red-glow); filter: blur(80px); z-index: -1; border-radius: 50%;
+        }
+
+        /* Hero Category Grid */
+        .master-category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        
+        .master-cat-card {
+            position: relative; height: 220px; border-radius: var(--border-radius-lg); overflow: hidden;
+            cursor: pointer; text-decoration: none; display: block; border: 1px solid var(--glass-border);
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+        .master-cat-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 15px 35px rgba(0,0,0,0.5); border-color: var(--primary-red); }
+        
+        .cat-bg-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; transition: transform 0.8s ease;
+        }
+        .master-cat-card:hover .cat-bg-img { transform: scale(1.1); }
+        
+        .cat-overlay-content {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 1.5rem;
+            background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 60%, transparent 100%);
+            backdrop-filter: blur(4px); display: flex; justify-content: space-between; align-items: flex-end;
+            height: 100%; transition: backdrop-filter var(--transition-fast);
+        }
+        .master-cat-card:hover .cat-overlay-content { backdrop-filter: blur(2px); }
+
+        .cat-title { color: #ffffff; font-size: 1.5rem; font-family: var(--font-heading); margin: 0; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+        .cat-meta {
+            color: var(--primary-red); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;
+            background: rgba(0,0,0,0.5); padding: 0.3rem 0.8rem; border-radius: 20px; border: 1px solid rgba(196,0,0,0.3);
+        }
+
+        /* Regional Focus Section */
+        .regional-pills-container { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+        .regional-pill {
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem;
+            background: var(--bg-surface-elevated); border: 1px solid var(--border-color); border-radius: 30px;
+            font-weight: 600; cursor: pointer; transition: all var(--transition-fast); color: var(--text-primary);
+        }
+        .regional-pill:hover, .regional-pill.active { background: var(--primary-red); color: white; border-color: var(--primary-red); transform: translateY(-2px); }
+        .regional-pill svg { width: 18px; height: 18px; }
+
+        /* Dynamic Results Area */
+        .category-results-header {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color); display: none;
+        }
+        .category-results-header.active { display: flex; }
+        .back-to-cats-btn {
+            display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+            border-radius: 50%; background: var(--bg-surface-elevated); color: var(--text-primary); transition: all var(--transition-fast); cursor: pointer; border: none;
+        }
+        .back-to-cats-btn:hover { background: var(--primary-red); color: white; }
+
+        @media (max-width: 768px) {
+            .master-cat-card { height: 180px; }
+            .cat-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body class="loading app-layout">
+
+    <div id="loader-wrapper" class="loader-wrapper glass-morphism-heavy">
+        <div class="loader-content">
+            <div class="brand-logo-anim"><span class="q-letter">Q</span> Tv</div>
+            <div class="progress-bar-container"><div class="progress-bar" id="app-progress"></div></div>
+        </div>
+    </div>
+
+    <header class="glass-header sticky-top" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-accent">Q</span><span class="logo-text"> Tv Media</span>
+            </a>
+            <nav class="desktop-nav hide-on-mobile">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="latest.html">Latest News</a></li>
+                    <li><a href="categories.html" class="active">Categories</a></li>
+                    <li><a href="about.html">Our Vision</a></li>
+                </ul>
+            </nav>
+            <div class="nav-utilities">
+                <button class="live-tv-btn pulse-red hide-on-mobile"><span class="dot"></span> LIVE</button>
+                <button id="theme-toggle" class="icon-btn glass-btn">
+                    <svg class="theme-icon sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main-scrollable">
+        
+        <div id="directory-view">
+            <section class="directory-header reveal-on-scroll">
+                <h1 class="massive-title">Network <span class="highlight-red">Library</span></h1>
+                <p class="text-muted max-w-700 mx-auto mt-3">Select a sector below to explore dedicated broadcasts, in-depth analysis, and exclusive Q Tv Media coverage.</p>
+            </section>
+
+            <section class="section-padding" style="padding-top: 0;">
+                <div class="container">
+                    
+                    <h2 class="mb-4 font-weight-bold" style="font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 1.5rem;">Core Verticals</h2>
+                    
+                    <div class="master-category-grid">
+                        <a href="javascript:void(0)" class="master-cat-card trigger-category reveal-on-scroll delay-1" data-cat="politics">
+                            <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=800&q=80');"></div>
+                            <div class="cat-overlay-content">
+                                <div><h3 class="cat-title">State Politics</h3><p style="color: #ccc; font-size: 0.85rem; margin-top: 5px;">Assembly, Policies, Elections</p></div>
+                                <span class="cat-meta">Live</span>
+                            </div>
+                        </a>
+                        <a href="javascript:void(0)" class="master-cat-card trigger-category reveal-on-scroll delay-2" data-cat="interviews">
+                            <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80');"></div>
+                            <div class="cat-overlay-content">
+                                <div><h3 class="cat-title">Exclusive Interviews</h3><p style="color: #ccc; font-size: 0.85rem; margin-top: 5px;">One-on-One with Leaders</p></div>
+                                <span class="cat-meta">Updated</span>
+                            </div>
+                        </a>
+                        <a href="javascript:void(0)" class="master-cat-card trigger-category reveal-on-scroll delay-3" data-cat="public">
+                            <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80');"></div>
+                            <div class="cat-overlay-content">
+                                <div><h3 class="cat-title">Public Pulse</h3><p style="color: #ccc; font-size: 0.85rem; margin-top: 5px;">The Voice of the People</p></div>
+                                <span class="cat-meta">Trending</span>
+                            </div>
+                        </a>
+                        <a href="javascript:void(0)" class="master-cat-card trigger-category reveal-on-scroll delay-4" data-cat="breaking">
+                            <div class="cat-bg-img" style="background-image: url('https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800&q=80');"></div>
+                            <div class="cat-overlay-content">
+                                <div><h3 class="cat-title">Breaking News</h3><p style="color: #ccc; font-size: 0.85rem; margin-top: 5px;">24/7 Ground Reports</p></div>
+                                <span class="cat-meta">Top</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top-dark reveal-on-scroll">
+                        <h2 class="font-weight-bold" style="font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Regional Hubs</h2>
+                        <p class="text-muted mt-2" style="font-size: 0.9rem;">Deep dive into district-level coverage and local affairs.</p>
+                        
+                        <div class="regional-pills-container">
+                            <button class="regional-pill trigger-category" data-cat="tirupati">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Tirupati District
+                            </button>
+                            <button class="regional-pill trigger-category" data-cat="visakhapatnam">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Visakhapatnam Hub
+                            </button>
+                            <button class="regional-pill trigger-category" data-cat="vijayawada">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Vijayawada Central
+                            </button>
+                            <button class="regional-pill trigger-category" data-cat="godavari">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Godavari Districts
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <div id="results-view" style="display: none; padding-top: 2rem;">
+            <div class="container">
+                
+                <div class="category-results-header active">
+                    <button class="back-to-cats-btn" id="btn-back-categories" aria-label="Back to Categories">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <div>
+                        <span class="text-red font-weight-bold" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Browsing Category</span>
+                        <h2 id="dynamic-cat-title" style="margin: 0; font-size: 2rem;">Politics</h2>
+                    </div>
+                </div>
+
+                <div class="video-grid" id="category-video-grid">
+                    </div>
+
+                <div class="center-text mt-5 mb-5">
+                    <button class="btn btn-outline glass-btn" onclick="location.href='latest.html'">Load Master Archive</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-nav-spacer hide-on-desktop"></div>
+
+        <footer class="site-footer bg-surface">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <a href="index.html" class="brand-logo footer-logo">
+                            <span class="logo-accent">Q</span><span class="logo-text"> Tv Media</span>
+                        </a>
+                        <p class="footer-desc mt-3">Delivering uncompromising truth across Andhra Pradesh and Telangana.</p>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3 class="footer-title">Network Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="latest.html">Live Updates</a></li>
+                            <li><a href="categories.html">News Categories</a></li>
+                            <li><a href="about.html">Corporate Vision</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom border-top-dark mt-5 pt-4 flex-between">
+                    <p class="copyright">&copy; 2026 Q Tv Media Telugu. Built for the modern web.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <nav class="mobile-bottom-nav glass-nav-bottom hide-on-desktop" id="mobile-bottom-nav">
+        <a href="index.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Home</span>
+        </a>
+        <a href="latest.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>Videos</span>
+        </a>
+        <a href="categories.html" class="nav-item active">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg><span>Browse</span>
+        </a>
+        <a href="about.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg><span>About</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+
+    <script>
+        const CategoryController = (function() {
+            
+            const DOM = {
+                directoryView: document.getElementById('directory-view'),
+                resultsView: document.getElementById('results-view'),
+                backBtn: document.getElementById('btn-back-categories'),
+                catTriggers: document.querySelectorAll('.trigger-category'),
+                gridTarget: document.getElementById('category-video-grid'),
+                dynamicTitle: document.getElementById('dynamic-cat-title')
+            };
+
+            const CategoryMap = {
+                'politics': 'State Politics',
+                'interviews': 'Exclusive Interviews',
+                'public': 'Public Pulse',
+                'breaking': 'Breaking News',
+                'tirupati': 'Tirupati Local Hub',
+                'visakhapatnam': 'Visakhapatnam Hub',
+                'vijayawada': 'Vijayawada Central',
+                'godavari': 'Godavari Districts'
+            };
+
+            const GUARANTEED_VIDEOS = [
+                { id: 'LXb3EKWsInQ', title: 'Q Tv Exclusive: Drone View of Visakhapatnam Coastal Corridor' },
+                { id: 'aqz-KE-bpKQ', title: 'Animation & Tech: AP IT Sector Updates' },
+                { id: 'jNQXAC9IVRw', title: 'Ground Report: Tirupati Local Updates' },
+                { id: 'M7FIvfx5J10', title: 'LIVE: Q Tv Studio Broadcasting Test & Studio Tour' },
+                { id: '_OBlgSz8sSM', title: 'Andhra Pradesh 2026: Infrastructure & Roadways' },
+                { id: 'bTqVqk7FSmY', title: 'Public Pulse: Godavari Districts Opinion Poll' },
+                { id: 'dFlDRhvM4L0', title: 'Global Telugu NRI Network: Special Report' },
+                { id: 'Wyqoa4-u5wI', title: 'Economy 2026: What The Assembly Budget Means For You' }
+            ];
+
+            function init() {
+                setTimeout(() => {
+                    const loader = document.getElementById('loader-wrapper');
+                    if(loader) loader.classList.add('hidden');
+                    document.body.classList.remove('loading');
+                }, 800);
+
+                setupListeners();
+                checkURLParameters();
+            }
+
+            function setupListeners() {
+                DOM.catTriggers.forEach(trigger => {
+                    trigger.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const catKey = e.currentTarget.dataset.cat;
+                        openCategory(catKey);
+                    });
+                });
+
+                DOM.backBtn.addEventListener('click', () => {
+                    const url = new URL(window.location);
+                    url.searchParams.delete('filter');
+                    window.history.pushState({}, '', url);
+                    showDirectory();
+                });
+            }
+
+            function checkURLParameters() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const filter = urlParams.get('filter');
+                if (filter && CategoryMap[filter]) {
+                    openCategory(filter, false); 
+                }
+            }
+
+            function openCategory(catKey, updateURL = true) {
+                DOM.directoryView.style.display = 'none';
+                DOM.resultsView.style.display = 'block';
+                DOM.dynamicTitle.innerText = CategoryMap[catKey];
+
+                if (updateURL) {
+                    const url = new URL(window.location);
+                    url.searchParams.set('filter', catKey);
+                    window.history.pushState({}, '', url);
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                fetchCategoryData(catKey);
+            }
+
+            function showDirectory() {
+                DOM.resultsView.style.display = 'none';
+                DOM.directoryView.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function fetchCategoryData(category) {
+                // Flash Skeletons
+                DOM.gridTarget.innerHTML = '';
+                for(let i=0; i<8; i++) {
+                    DOM.gridTarget.innerHTML += `
+                        <div class="video-card skeleton-card" style="background: var(--bg-surface-elevated); border-radius: 12px;">
+                            <div class="skeleton-thumbnail skeleton-pulse" style="width: 100%; aspect-ratio: 16/9; background: var(--skeleton-base); border-radius: 12px 12px 0 0;"></div>
+                            <div class="video-details" style="padding: 1.2rem;">
+                                <div class="skeleton-title w-100 skeleton-pulse" style="height:14px; background:var(--skeleton-base); margin-bottom:8px;"></div>
+                                <div class="skeleton-title w-75 skeleton-pulse" style="height:14px; background:var(--skeleton-base);"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Simulate Network Delay & Render
+                setTimeout(() => {
+                    DOM.gridTarget.innerHTML = '';
+                    
+                    // Shuffle array slightly based on category string length so it looks dynamic
+                    const sortedData = [...GUARANTEED_VIDEOS].sort((a,b) => 0.5 - Math.random());
+
+                    sortedData.forEach((v, index) => {
+                        const card = document.createElement('a');
+                        card.href = `video.html?id=${v.id}&title=${encodeURIComponent(v.title)}`;
+                        card.className = `video-card fade-in`;
+                        card.style.display = "block";
+                        card.style.background = "var(--bg-surface-elevated)";
+                        card.style.borderRadius = "12px";
+                        card.style.overflow = "hidden";
+                        card.style.textDecoration = "none";
+                        card.style.color = "inherit";
+                        card.style.animationDelay = `${(index % 4) * 0.1}s`;
+                        
+                        card.innerHTML = `
+                            <div style="position:relative; aspect-ratio:16/9; background:#000;">
+                                <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Thumbnail">
+                                <div style="position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,0.8); color:white; padding:2px 6px; font-size:0.75rem; border-radius:4px; font-weight:bold;">14:0${index % 9}</div>
+                            </div>
+                            <div class="video-details" style="padding:1.2rem;">
+                                <h3 class="video-title" style="font-size:1rem; line-height:1.4; margin-bottom:0.5rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">[${CategoryMap[category]}] ${v.title}</h3>
+                                <p class="video-meta" style="font-size:0.8rem; color:var(--text-muted);">Q Tv Media Telugu • Just Now</p>
+                            </div>
+                        `;
+                        DOM.gridTarget.appendChild(card);
+                    });
+                }, 800);
+            }
+
+            return { init };
+        })();
+
+        document.addEventListener('DOMContentLoaded', CategoryController.init);
+    </script>
+</body>
+</html>

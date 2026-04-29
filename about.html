@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Discover the story behind Q Tv Media Telugu. Our mission, vision, and the journey to becoming the most trusted digital news network in AP and Telangana.">
+    <meta name="theme-color" content="#c40000">
+    
+    <title>Our Story & Vision | Q Tv Media Telugu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Parallax Hero Architecture */
+        .about-hero {
+            position: relative; height: 85vh; min-height: 600px; display: flex; align-items: center;
+            justify-content: center; text-align: center; overflow: hidden; margin-top: calc(var(--nav-height-desktop) * -1); 
+        }
+        .parallax-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 130%; 
+            background-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; z-index: 0; will-change: transform;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.8) 0%, rgba(10,10,10,1) 100%); z-index: 1;
+        }
+        .about-hero-content { position: relative; z-index: 2; max-width: 1000px; padding: 0 5%; }
+        .brand-manifesto-title { font-size: clamp(3rem, 7vw, 6rem); line-height: 1.05; margin-bottom: 2rem; text-transform: uppercase; font-weight: 900; letter-spacing: -2px; }
+
+        /* Elevating Cards (Mission, Vision, Pillars) */
+        .elevate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; position: relative; z-index: 10; margin-top: -6rem; }
+        .elevate-card {
+            position: relative; border-radius: var(--border-radius-lg); overflow: hidden; border: 1px solid var(--glass-border);
+            min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s, border-color 0.5s;
+        }
+        .elevate-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(0,0,0,0.6); border-color: var(--primary-red); }
+        .e-bg { position: absolute; top:0; left:0; width:100%; height:100%; background-size: cover; background-position: center; z-index: 0; transition: transform 0.8s ease; }
+        .elevate-card:hover .e-bg { transform: scale(1.1); }
+        .e-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(to top, rgba(15,15,15,1) 15%, rgba(15,15,15,0.3) 100%); z-index: 1; transition: background 0.5s; }
+        .elevate-card:hover .e-overlay { background: linear-gradient(to top, rgba(15,15,15,1) 5%, rgba(196,0,0,0.4) 100%); }
+        .e-content { position: relative; z-index: 2; }
+        .e-icon { color: var(--primary-red); margin-bottom: 1rem; transform: translateY(0); transition: transform 0.5s; }
+        .elevate-card:hover .e-icon { transform: translateY(-10px); }
+
+        /* The Core Pillars Section */
+        .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+        .pillar-card { background: var(--bg-surface-elevated); padding: 2.5rem; border-radius: var(--border-radius-lg); border: 1px solid var(--border-color); text-align: center; transition: all 0.4s; }
+        .pillar-card:hover { border-color: var(--primary-red); transform: translateY(-5px); background: rgba(196,0,0,0.05); }
+
+        /* Auto-Scrolling Testimonials (Telugu & English) */
+        .testimonial-section { background: url('https://www.transparenttextures.com/patterns/cubes.png'), linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%); padding: 6rem 0; overflow: hidden; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .testimonial-track-wrapper { position: relative; width: 100vw; margin-left: calc(-50vw + 50%); right: 0; padding: 2rem 0; overflow: hidden; }
+        .testimonial-track { display: flex; gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 5vw; scrollbar-width: none; scroll-behavior: smooth; cursor: grab; }
+        .testimonial-track::-webkit-scrollbar { display: none; }
+        .testimonial-track:active { cursor: grabbing; }
+        
+        .t-card {
+            min-width: 400px; background: rgba(20,20,20,0.8); backdrop-filter: blur(15px); border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg); padding: 2.5rem; scroll-snap-align: center; flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: border-color 0.3s;
+        }
+        .t-card:hover { border-color: var(--primary-red); }
+        .t-quote { font-size: 1.1rem; font-style: italic; color: var(--text-primary); line-height: 1.6; margin-bottom: 1.5rem; }
+        .telugu-text { font-family: 'Ramabhadra', 'Inter', sans-serif; color: #e0e0e0; font-size: 1.05rem; }
+        .t-author { display: flex; align-items: center; gap: 1rem; }
+        .t-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary-red); display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        /* Animated Timeline */
+        .timeline-section { position: relative; padding: 100px 0; }
+        .timeline-container { position: relative; max-width: 1100px; margin: 0 auto; }
+        .timeline-line { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 2px; height: 100%; background: var(--border-color); }
+        .timeline-item { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 6rem; position: relative; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-content { width: 45%; padding: 3rem; background: var(--bg-surface-elevated); border-radius: var(--border-radius-lg); border: 1px solid var(--border-color); opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.2, 1, 0.3, 1); }
+        .timeline-item.active .timeline-content { opacity: 1; transform: translateY(0); box-shadow: 0 10px 30px rgba(196,0,0,0.1); border-color: rgba(196,0,0,0.3); }
+        .timeline-dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: var(--bg-main); border: 4px solid var(--border-color); border-radius: 50%; z-index: 5; transition: all 0.4s ease; }
+        .timeline-item.active .timeline-dot { background: var(--primary-red); border-color: var(--primary-red); box-shadow: 0 0 20px var(--primary-red); }
+
+        /* Mobile Adjustments (Perfect Grids) */
+        @media (max-width: 1024px) {
+            .elevate-grid { grid-template-columns: 1fr 1fr; margin-top: -3rem; }
+            .pillars-grid { grid-template-columns: 1fr 1fr; }
+            .timeline-line { left: 30px; transform: none; }
+            .timeline-item { flex-direction: column !important; align-items: flex-end; }
+            .timeline-content { width: calc(100% - 80px); padding: 2rem; }
+            .timeline-dot { left: 30px; top: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .elevate-grid { grid-template-columns: 1fr; margin-top: 2rem; }
+            .elevate-card { min-height: 300px; padding: 2rem 1.5rem; }
+            .pillars-grid { grid-template-columns: 1fr 1fr; gap: 1rem; } /* Mobile 2-column for pillars */
+            .pillar-card { padding: 1.5rem; }
+            .pillar-card svg { width: 30px; height: 30px; }
+            .pillar-card h3 { font-size: 1.1rem; }
+            .t-card { min-width: 85vw; padding: 1.5rem; }
+            .brand-manifesto-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body class="loading app-layout">
+
+    <div id="loader-wrapper" class="loader-wrapper glass-morphism-heavy">
+        <div class="loader-content">
+            <div class="brand-logo-anim"><span class="q-letter">Q</span> Tv</div>
+            <div class="progress-bar-container"><div class="progress-bar" id="app-progress"></div></div>
+        </div>
+    </div>
+
+    <header class="glass-header sticky-top" id="main-header" style="background: transparent; border-bottom: none; box-shadow: none;">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-accent">Q</span><span class="logo-text"> Tv Media</span>
+            </a>
+            <nav class="desktop-nav hide-on-mobile">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="latest.html">Latest News</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="about.html" class="active">Our Vision</a></li>
+                </ul>
+            </nav>
+            <div class="nav-utilities">
+                <button class="live-tv-btn pulse-red hide-on-mobile"><span class="dot"></span> LIVE</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main-scrollable" id="scroll-root">
+        
+        <section class="about-hero">
+            <div class="parallax-bg" id="parallax-el"></div>
+            <div class="hero-overlay"></div>
+            <div class="about-hero-content reveal-on-scroll">
+                <span class="glass-tag mb-4" style="display:inline-block; border: 1px solid var(--primary-red);">The Digital Network</span>
+                <h1 class="brand-manifesto-title">The Pulse of <br><span class="text-gradient-red-white">Andhra Pradesh</span></h1>
+                <p class="text-white text-opacity-80 mx-auto" style="font-size: 1.2rem; max-width: 800px; line-height: 1.6;">
+                    Q Tv Media Telugu was architected to dismantle the barriers of traditional broadcasting. We deliver uncompromising truth to the digital generation, faster than anyone else.
+                </p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="elevate-grid reveal-on-scroll">
+                
+                <div class="elevate-card">
+                    <div class="e-bg" style="background-image: url('https://images.unsplash.com/photo-1495020689067-958852a7765e?w=800');"></div>
+                    <div class="e-overlay"></div>
+                    <div class="e-content">
+                        <div class="e-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                        <h3 class="text-white mb-2" style="font-size: 2rem;">Our Mission</h3>
+                        <p class="text-white text-opacity-80">To provide ultra-fast, data-driven journalism. We eliminate studio bias and deliver ground-zero facts directly to your screen.</p>
+                    </div>
+                </div>
+
+                <div class="elevate-card">
+                    <div class="e-bg" style="background-image: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800');"></div>
+                    <div class="e-overlay"></div>
+                    <div class="e-content">
+                        <div class="e-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+                        <h3 class="text-white mb-2" style="font-size: 2rem;">Our Vision</h3>
+                        <p class="text-white text-opacity-80">To be the undisputed #1 digital-first network in the Telugu states. An ecosystem where news is experienced, not just watched.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <section class="section-padding pt-5">
+            <div class="container">
+                <div class="center-text reveal-on-scroll">
+                    <span class="super-title text-red font-weight-bold">WHAT MAKES US DIFFERENT</span>
+                    <h2 class="massive-title" style="font-size: 3rem;">The Q Tv <span class="highlight-red">DNA</span></h2>
+                </div>
+                
+                <div class="pillars-grid reveal-on-scroll delay-1">
+                    <div class="pillar-card">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-red)" stroke-width="2" class="mb-3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        <h3 class="mb-2">నిజం నిర్భయంగా</h3>
+                        <p class="text-muted" style="font-size: 0.9rem;">(Truth Fearlessly) Zero political bias. We report facts from ground zero without fear or favor.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-red)" stroke-width="2" class="mb-3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        <h3 class="mb-2">Lightning Fast</h3>
+                        <p class="text-muted" style="font-size: 0.9rem;">Powered by our custom API infrastructure, breaking news reaches you instantly.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary-red)" stroke-width="2" class="mb-3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <h3 class="mb-2">Deeply Rooted</h3>
+                        <p class="text-muted" style="font-size: 0.9rem;">From Vizag to Tirupati, our network of local reporters covers every single district.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial-section">
+            <div class="container">
+                <div class="flex-between reveal-on-scroll">
+                    <div>
+                        <span class="super-title text-red font-weight-bold">VOICE OF THE PEOPLE</span>
+                        <h2 style="font-size: 2.5rem; line-height: 1.2;">మమ్మల్ని నమ్మే <br>ప్రజలు (Our Trust)</h2>
+                    </div>
+                    <div class="flex-row hide-on-mobile" style="gap: 10px;">
+                        <button class="icon-btn glass-btn" onclick="scrollTestimonials(-1)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                        <button class="icon-btn glass-btn" onclick="scrollTestimonials(1)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-track-wrapper reveal-on-scroll delay-1">
+                <div class="testimonial-track" id="t-track">
+                    
+                    <div class="t-card">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--primary-red)" opacity="0.5" class="mb-3"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+                        <p class="t-quote">Q Tv gives the fastest updates. <span class="telugu-text">ఇతర ఛానెల్స్ కంటే ఎప్పుడూ ముందుంటారు!</span> The app experience is brilliant.</p>
+                        <div class="t-author">
+                            <div class="t-avatar">VS</div>
+                            <div>
+                                <h4 style="margin-bottom: 2px;">Venkata Sai</h4>
+                                <span class="text-muted" style="font-size: 0.8rem;">Visakhapatnam</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-card">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--primary-red)" opacity="0.5" class="mb-3"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+                        <p class="t-quote">Unbiased political analysis without the studio drama. <span class="telugu-text">గ్రౌండ్ రిపోర్టింగ్ అద్భుతం.</span> Best journalism in Telugu states right now.</p>
+                        <div class="t-author">
+                            <div class="t-avatar">RN</div>
+                            <div>
+                                <h4 style="margin-bottom: 2px;">Ramesh Naidu</h4>
+                                <span class="text-muted" style="font-size: 0.8rem;">Tirupati</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="t-card">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--primary-red)" opacity="0.5" class="mb-3"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+                        <p class="t-quote">The video quality and digital infrastructure is Next Level. <span class="telugu-text">నిజమైన వార్తలు, ఎలాంటి భయం లేకుండా ఇస్తారు.</span></p>
+                        <div class="t-author">
+                            <div class="t-avatar">PK</div>
+                            <div>
+                                <h4 style="margin-bottom: 2px;">Priya Krishna</h4>
+                                <span class="text-muted" style="font-size: 0.8rem;">Vijayawada</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="t-card">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--primary-red)" opacity="0.5" class="mb-3"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1zM15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+                        <p class="t-quote">Q Tv gives the fastest updates. <span class="telugu-text">ఇతర ఛానెల్స్ కంటే ఎప్పుడూ ముందుంటారు!</span> The app experience is brilliant.</p>
+                        <div class="t-author">
+                            <div class="t-avatar">VS</div>
+                            <div>
+                                <h4 style="margin-bottom: 2px;">Venkata Sai</h4>
+                                <span class="text-muted" style="font-size: 0.8rem;">Visakhapatnam</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline-section bg-alt">
+            <div class="container">
+                <div class="center-text mb-5 reveal-on-scroll">
+                    <h2 class="massive-title">The Path of <span class="highlight-red">Dominance</span></h2>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="highlight-red">The Genesis</h3>
+                            <p class="mt-2 text-muted">Launched the Q Tv digital portal, achieving 500k active viewers in the first quarter through aggressive regional reporting.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="highlight-red">State Expansion</h3>
+                            <p class="mt-2 text-muted">Established core hubs in Tirupati and Vijayawada, deploying over 100 mobile news units to cover all 26 districts of AP 24/7.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="highlight-red">The Undisputed #1</h3>
+                            <p class="mt-2 text-muted">Implementing AI-driven news verification and launching our native 4K live-streaming mobile architecture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="mobile-nav-spacer hide-on-desktop"></div>
+
+        <footer class="site-footer bg-surface">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <a href="index.html" class="brand-logo footer-logo">
+                            <span class="logo-accent">Q</span><span class="logo-text"> Tv Media</span>
+                        </a>
+                        <p class="footer-desc mt-3">The definitive digital news network for Andhra Pradesh and Telangana.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h3 class="footer-title">Navigation</h3>
+                        <ul class="footer-links">
+                            <li><a href="latest.html">Latest News</a></li>
+                            <li><a href="categories.html">Browse Categories</a></li>
+                            <li><a href="about.html">About Network</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom border-top-dark mt-5 pt-4 flex-between">
+                    <p class="copyright">&copy; 2026 Q Tv Media Telugu. Built for the modern web.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <nav class="mobile-bottom-nav glass-nav-bottom hide-on-desktop" id="mobile-bottom-nav">
+        <a href="index.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Home</span>
+        </a>
+        <a href="latest.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>Videos</span>
+        </a>
+        <a href="categories.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg><span>Browse</span>
+        </a>
+        <a href="about.html" class="nav-item active">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg><span>About</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const scrollRoot = document.getElementById('scroll-root');
+            const parallaxEl = document.getElementById('parallax-el');
+            const header = document.getElementById('main-header');
+            const track = document.getElementById('t-track');
+
+            // 1. Parallax Engine
+            scrollRoot.addEventListener('scroll', () => {
+                const scrolled = scrollRoot.scrollTop;
+                if(parallaxEl) parallaxEl.style.transform = `translateY(${scrolled * 0.4}px)`;
+
+                // Header Color Shift
+                if(scrolled > 100) {
+                    header.style.background = 'var(--glass-bg)';
+                    header.style.borderBottom = '1px solid var(--glass-border)';
+                } else {
+                    header.style.background = 'transparent';
+                    header.style.borderBottom = 'none';
+                }
+            });
+
+            // 2. Timeline Animation Engine
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.2 });
+
+            document.querySelectorAll('.timeline-item').forEach(item => observer.observe(item));
+
+            // 3. Testimonial Auto-Scroll Engine (Pause on Hover/Touch)
+            let scrollAmount = 0;
+            let step = 1;
+            let scroller;
+
+            function startScroll() {
+                scroller = setInterval(() => {
+                    if(!track) return;
+                    scrollAmount += step;
+                    track.scrollLeft = scrollAmount;
+                    
+                    // Reset if we reach the end of the fake items
+                    if (track.scrollLeft >= (track.scrollWidth - track.clientWidth - 50)) {
+                        scrollAmount = 0;
+                    }
+                }, 30);
+            }
+
+            if(track) {
+                startScroll();
+                track.addEventListener('mouseenter', () => clearInterval(scroller));
+                track.addEventListener('mouseleave', startScroll);
+                track.addEventListener('touchstart', () => clearInterval(scroller));
+                track.addEventListener('touchend', startScroll);
+            }
+
+            // Expose manual buttons to global scope
+            window.scrollTestimonials = function(dir) {
+                if(track) {
+                    clearInterval(scroller);
+                    scrollAmount = track.scrollLeft + (dir * 400);
+                    track.scrollTo({ left: scrollAmount, behavior: 'smooth' });
+                    setTimeout(startScroll, 3000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

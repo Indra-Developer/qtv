@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Contact Q Tv Media Telugu. Submit a news tip-off, reach out for business inquiries, or contact our regional offices in Srikakulam and Tirupati.">
+    <meta name="theme-color" content="#c40000">
+    
+    <title>Contact Network & News Tips | Q Tv Media Telugu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-page-header {
+            padding: 6rem 5% 4rem;
+            background: linear-gradient(135deg, rgba(10,10,10,1) 0%, rgba(196,0,0,0.15) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-main-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem; 
+            max-width: 1500px;
+            margin: -3rem auto 0;
+            padding: 0 5% 5rem;
+            position: relative;
+            z-index: 10;
+            align-items: start; 
+        }
+
+        .form-container-card {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-mode-switch {
+            display: flex;
+            background: var(--bg-main);
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mode-btn.active {
+            background: var(--primary-red);
+            color: white;
+            box-shadow: 0 4px 15px rgba(196,0,0,0.4);
+        }
+
+        .input-block { margin-bottom: 1.8rem; position: relative; }
+        .input-label { display: block; margin-bottom: 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .q-input {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 1.1rem 1.4rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+        .q-input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 5px rgba(196,0,0,0.1); }
+        textarea.q-input { min-height: 160px; resize: vertical; }
+
+        .anon-shield {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(196,0,0,0.08);
+            border: 1px dashed var(--primary-red);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: none; 
+        }
+        .anon-label h4 { font-size: 1rem; margin-bottom: 2px; color: var(--primary-red); }
+        .anon-label p { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .q-switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+        .q-switch input { opacity: 0; width: 0; height: 0; }
+        .q-slider { position: absolute; cursor: pointer; top:0; left:0; right:0; bottom:0; background-color: var(--border-color); transition: .4s; border-radius: 34px; }
+        .q-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .q-slider { background-color: var(--primary-red); }
+        input:checked + .q-slider:before { transform: translateX(22px); }
+
+        .office-location-card {
+            position: relative;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            min-height: 240px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .office-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            z-index: 0; transition: transform 0.6s;
+        }
+        .office-location-card:hover .office-bg { transform: scale(1.1); }
+        .office-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(15,15,15,1) 15%, rgba(15,15,15,0.4) 100%);
+            z-index: 1;
+        }
+        .office-content { position: relative; z-index: 2; }
+        .office-tag { background: var(--primary-red); color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
+
+        .form-success {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: var(--bg-surface); z-index: 100;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 2rem;
+            opacity: 0; visibility: hidden; transition: all 0.5s;
+        }
+        .form-success.active { opacity: 1; visibility: visible; }
+        .success-icon { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #00c853; color: #00c853; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+
+        .map-wrapper-box {
+            width: 100%;
+            height: 350px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+        }
+        .map-wrapper-box iframe { 
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            filter: grayscale(1) invert(0.9) opacity(0.8); 
+            transition: filter 0.5s;
+        }
+        [data-theme="light"] .map-wrapper-box iframe { filter: none; opacity: 1; }
+
+        @media (max-width: 1024px) {
+            .contact-main-grid { grid-template-columns: 1fr; margin-top: 2rem; }
+            .contact-page-header { padding-top: 8rem; }
+            .form-container-card { padding: 1.5rem; }
+            .office-location-card { min-height: 200px; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body class="loading app-layout">
+
+    <div id="loader-wrapper" class="loader-wrapper glass-morphism-heavy">
+        <div class="loader-content">
+            <div class="brand-logo-anim"><span class="q-letter">Q</span> Tv</div>
+            <div class="spinner"><div class="double-bounce1"></div><div class="double-bounce2"></div></div>
+        </div>
+    </div>
+
+    <header class="glass-header sticky-top" id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-accent">Q</span><span class="logo-text"> Tv Media</span>
+            </a>
+            <nav class="desktop-nav hide-on-mobile">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="latest.html">Latest News</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="about.html">Our Vision</a></li>
+                </ul>
+            </nav>
+            <div class="nav-utilities">
+                <button class="live-tv-btn pulse-red hide-on-mobile"><span class="dot"></span> LIVE</button>
+                <button id="theme-toggle" class="icon-btn glass-btn">
+                    <svg class="theme-icon sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main-scrollable">
+        
+        <section class="contact-page-header">
+            <div class="container reveal-on-scroll">
+                <h1 class="massive-title">Contact the <span class="highlight-red">Network Desk</span></h1>
+                <p class="text-muted max-w-700 mt-2" style="font-size: 1.1rem;">Reach out to the most trusted digital news network in Andhra Pradesh. Our editorial and support teams are operational 24/7.</p>
+            </div>
+        </section>
+
+        <div class="contact-main-grid">
+            
+            <div class="form-wrapper">
+                <div class="form-container-card reveal-on-scroll">
+                    
+                    <div class="form-mode-switch">
+                        <button class="mode-btn active" id="mode-general">General Inquiry</button>
+                        <button class="mode-btn" id="mode-tipoff">News Tip-Off</button>
+                    </div>
+
+                    <form id="qtv-contact-form" onsubmit="submitForm(event)">
+                        
+                        <div class="anon-shield" id="anon-box">
+                            <div class="anon-label">
+                                <h4>Anonymous Secure Tip</h4>
+                                <p>Checking this will hide your identity from the submission.</p>
+                            </div>
+                            <label class="q-switch">
+                                <input type="checkbox" id="anon-toggle" onchange="handleAnon(this)">
+                                <span class="q-slider"></span>
+                            </label>
+                        </div>
+
+                        <div id="personal-fields">
+                            <div class="input-block">
+                                <label class="input-label">Full Name</label>
+                                <input type="text" class="q-input" id="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="input-block">
+                                <label class="input-label">Email Address</label>
+                                <input type="email" class="q-input" id="email" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="input-block">
+                            <label class="input-label" id="msg-label">Message / Details</label>
+                            <textarea class="q-input" id="message" placeholder="How can we help you today?" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.2rem; font-size: 1rem; border-radius: 12px;">
+                            <span id="btn-text">Send Transmission</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </form>
+
+                    <div class="form-success" id="success-overlay">
+                        <div class="success-icon">
+                            <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <h2 class="text-white">Transmission Successful</h2>
+                        <p class="text-muted mt-3 mb-4">Your information has been securely encrypted and delivered to the Q Tv Media desk. Our team will review it immediately.</p>
+                        <button class="btn btn-outline" onclick="location.reload()">Send Another Message</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="office-wrapper">
+                <h3 class="mb-4 font-weight-bold" style="font-size: 1.3rem; text-transform: uppercase; letter-spacing: 2px;">Regional <span class="highlight-red">Power Centers</span></h3>
+                
+                <div class="office-location-card reveal-on-scroll">
+                    <div class="office-bg" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800');"></div>
+                    <div class="office-overlay"></div>
+                    <div class="office-content">
+                        <span class="office-tag">Headquarters</span>
+                        <h3 class="text-white">Q Tv Media Base</h3>
+                        <p class="text-white text-opacity-80 mt-1" style="font-size: 0.9rem;">Nava Bharat Junction, 101-17/A, Bye-Pass, Kushalapuram, Srikakulam, AP 532410</p>
+                        <div class="flex-row mt-3" style="font-size: 0.85rem; font-weight: 700;">
+                            <span class="text-red">PH: +91 94949 43556</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="office-location-card reveal-on-scroll">
+                    <div class="office-bg" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800');"></div>
+                    <div class="office-overlay"></div>
+                    <div class="office-content">
+                        <span class="office-tag">Regional Unit</span>
+                        <h3 class="text-white">Tirupati Digital Center</h3>
+                        <p class="text-white text-opacity-80 mt-1" style="font-size: 0.9rem;">Renigunta Road, Karakambadi, Tirupati, AP 517520</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-top-dark reveal-on-scroll">
+                    <div class="flex-between mb-3">
+                        <span class="text-muted">Editorial Team:</span>
+                        <a href="mailto:editor@qtvmedia.com" class="font-weight-bold">editor@qtvmedia.com</a>
+                    </div>
+                    <div class="flex-between">
+                        <span class="text-muted">Grievance Desk:</span>
+                        <a href="mailto:legal@qtvmedia.com" class="font-weight-bold">legal@qtvmedia.com</a>
+                    </div>
+                </div>
+
+                <div class="map-wrapper-box reveal-on-scroll">
+                    <iframe src="https://maps.google.com/maps?q=Kushalapuram,%20Srikakulam,%20Andhra%20Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mobile-nav-spacer hide-on-desktop"></div>
+
+        <footer class="site-footer bg-surface">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <a href="index.html" class="brand-logo footer-logo">
+                            <span class="logo-accent">Q</span><span class="logo-text"> Tv Media</span>
+                        </a>
+                        <p class="footer-desc mt-3">The definitive digital news network for Andhra Pradesh and Telangana. Fast, modern, and reliable.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h3 class="footer-title">Navigation</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="latest.html">Latest News</a></li>
+                            <li><a href="categories.html">Categories</a></li>
+                            <li><a href="about.html">About Q Tv</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom border-top-dark mt-5 pt-4 flex-between">
+                    <p class="copyright">© 2026 Q Tv Media Telugu. Built for the modern web.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <nav class="mobile-bottom-nav glass-nav-bottom hide-on-desktop" id="mobile-bottom-nav">
+        <a href="index.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Home</span>
+        </a>
+        <a href="latest.html" class="nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Videos</span>
+        </a>
+        <a href="contact.html" class="nav-item active">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('loader-wrapper').classList.add('hidden');
+                document.body.classList.remove('loading');
+            }, 800);
+
+            const btnGeneral = document.getElementById('mode-general');
+            const btnTipoff = document.getElementById('mode-tipoff');
+            const anonBox = document.getElementById('anon-box');
+            const msgLabel = document.getElementById('msg-label');
+            const msgInput = document.getElementById('message');
+            const btnText = document.getElementById('btn-text');
+
+            btnGeneral.addEventListener('click', () => {
+                btnGeneral.classList.add('active');
+                btnTipoff.classList.remove('active');
+                anonBox.style.display = 'none';
+                msgLabel.innerText = 'Message / Details';
+                msgInput.placeholder = 'How can we help you today?';
+                btnText.innerText = 'Send Transmission';
+            });
+
+            btnTipoff.addEventListener('click', () => {
+                btnTipoff.classList.add('active');
+                btnGeneral.classList.remove('active');
+                anonBox.style.display = 'flex';
+                msgLabel.innerText = 'Confidential Tip Details';
+                msgInput.placeholder = 'Describe the event, location, and people involved...';
+                btnText.innerText = 'Submit Secure Tip';
+            });
+        });
+
+        function handleAnon(cb) {
+            const personalFields = document.getElementById('personal-fields');
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            
+            if(cb.checked) {
+                personalFields.style.opacity = '0.3';
+                personalFields.style.pointerEvents = 'none';
+                name.required = false;
+                email.required = false;
+            } else {
+                personalFields.style.opacity = '1';
+                personalFields.style.pointerEvents = 'all';
+                name.required = true;
+                email.required = true;
+            }
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const overlay = document.getElementById('success-overlay');
+            overlay.classList.add('active');
+        }
+    </script>
+</body>
+</html>
